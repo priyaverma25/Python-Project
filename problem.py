@@ -1843,13 +1843,49 @@ class Solution:
 
 
 # Gray Code
-class Solution:
-    def grayCode(self, n: int) -> List[int]:
-        result = []
+# class Solution:
+#     def grayCode(self, n: int) -> List[int]:
+#         result = []
 
-        for i in range(2 ** n):
-            gray = i ^ (i >> 1)
-            result.append(gray)
+#         for i in range(2 ** n):
+#             gray = i ^ (i >> 1)
+#             result.append(gray)
 
-        return result
+#         return result
         
+# Number of Digit One
+class Solution:
+    def countDigitOne(self, n: int) -> int:
+        count = 0
+        factor = 1
+
+        while factor <= n:
+            higher = n // (factor * 10)
+            current = (n // factor) % 10
+            lower = n % factor
+
+            if current == 0:
+                count += higher * factor
+
+            elif current == 1:
+                count += higher * factor + lower + 1
+
+            else:
+                count += (higher + 1) * factor
+
+            factor *= 10
+
+        return count
+
+
+# Single Number II
+class Solution:
+    def singleNumber(self, nums: List[int]) -> int:
+        ones = 0
+        twos = 0
+
+        for num in nums:
+            ones = (ones ^ num) & ~twos
+            twos = (twos ^ num) & ~ones
+
+        return ones        
